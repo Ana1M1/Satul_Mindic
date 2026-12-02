@@ -1,0 +1,353 @@
+:root {
+  --paper: #efe4c9;
+  --paper-line: #d9c9a1;
+  --ink: #2a2420;
+  --ink-soft: #6b5f4f;
+  --brass: #a8752f;
+  --wine: #6d2430;
+  --success: #4b5d3a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(42, 36, 32, 0.035) 0,
+    rgba(42, 36, 32, 0.035) 1px,
+    transparent 1px,
+    transparent 32px
+  );
+  color: var(--ink);
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+h1, h2, h3 {
+  font-family: "Fraunces", Georgia, serif;
+  margin: 0;
+  color: var(--ink);
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 36px 36px 18px;
+  border-bottom: 3px double var(--ink);
+}
+
+.app-header h1 {
+  font-style: italic;
+  font-weight: 600;
+  font-size: 2.1rem;
+  letter-spacing: -0.01em;
+}
+
+.app-header p {
+  margin: 4px 0 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.global-message {
+  margin: 0;
+  padding: 10px 36px 0;
+  min-height: 1.4em;
+  font-style: italic;
+  color: var(--ink-soft);
+  border-left: 3px solid var(--brass);
+  margin-left: 36px;
+  padding-left: 12px;
+  max-width: 520px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 22px 36px 0;
+}
+
+.tab-btn {
+  position: relative;
+  top: 2px;
+  background: var(--paper-line);
+  border: 1px solid var(--ink);
+  border-bottom: none;
+  padding: 10px 18px;
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  border-radius: 5px 5px 0 0;
+  cursor: pointer;
+}
+
+.tab-btn:nth-child(2) { top: 4px; }
+.tab-btn:nth-child(3) { top: 1px; }
+.tab-btn:nth-child(4) { top: 5px; }
+.tab-btn:nth-child(5) { top: 3px; }
+
+#tabs .tab-btn.active {
+  top: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: 0 -3px 0 var(--brass) inset;
+}
+
+main#app {
+  padding: 28px 36px 40px;
+  max-width: 880px;
+}
+
+.panel {
+  padding: 26px 0;
+  border-top: 1px solid var(--paper-line);
+}
+
+.panel:first-child {
+  border-top: none;
+  padding-top: 18px;
+}
+
+.panel h2 {
+  font-size: 1.35rem;
+  border-left: 4px solid var(--brass);
+  padding-left: 12px;
+  margin-bottom: 16px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table.data-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.92rem;
+}
+
+table.data-table th,
+table.data-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--paper-line);
+}
+
+table.data-table thead th {
+  font-variant: small-caps;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+  color: var(--ink-soft);
+  border-bottom: 3px double var(--ink);
+  padding-bottom: 10px;
+}
+
+table.data-table th:first-child,
+table.data-table td:first-child {
+  font-family: "IBM Plex Mono", monospace;
+  color: var(--ink-soft);
+  font-variant: normal;
+}
+
+table.data-table tbody tr:nth-child(even) {
+  background: rgba(42, 36, 32, 0.025);
+}
+
+table.data-table tbody tr:hover {
+  background: rgba(168, 117, 47, 0.08);
+}
+
+.null {
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.empty {
+  color: var(--ink-soft);
+  font-style: italic;
+  padding: 18px 0;
+}
+
+.actions {
+  white-space: nowrap;
+}
+
+.btn-small {
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: 2px;
+  border: 1px solid var(--ink);
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  margin-right: 6px;
+}
+
+.btn-small:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn-danger {
+  color: var(--wine);
+  border-color: var(--wine);
+}
+
+.btn-danger:hover {
+  background: var(--wine);
+  color: var(--paper);
+}
+
+.data-form {
+  position: relative;
+  max-width: 460px;
+  margin-top: 30px;
+  padding: 30px 24px 20px;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+}
+
+.data-form h3 {
+  position: absolute;
+  top: -13px;
+  left: 18px;
+  background: var(--paper);
+  padding: 0 10px;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.data-form label {
+  display: block;
+  margin-top: 18px;
+  margin-bottom: 4px;
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.data-form input,
+.data-form select {
+  width: 100%;
+  max-width: 320px;
+  border: none;
+  border-bottom: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  padding: 6px 2px;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.data-form input:focus,
+.data-form select:focus {
+  outline: none;
+  border-bottom: 2px solid var(--brass);
+}
+
+.data-form input[type="checkbox"] {
+  width: auto;
+}
+
+.form-actions {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.form-actions button[type="submit"] {
+  background: none;
+  border: 3px double var(--ink);
+  color: var(--ink);
+  padding: 8px 20px;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-weight: 600;
+  font-variant: small-caps;
+  letter-spacing: 0.02em;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.form-actions button[type="submit"]:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn-secondary {
+  background: none;
+  border: none;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 0;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.app-header .btn-secondary {
+  border: 1px solid var(--ink);
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 2px;
+}
+
+.app-header .btn-secondary:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.form-message {
+  min-height: 1.3em;
+  margin-top: 12px;
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.form-message.success {
+  color: var(--success);
+}
+
+.form-message.error {
+  color: var(--wine);
+}
+
+#status code,
+.global-message code {
+  font-family: "IBM Plex Mono", monospace;
+  background: rgba(42, 36, 32, 0.07);
+  padding: 2px 6px;
+  border-radius: 2px;
+}
+
+.app-footer {
+  margin-top: 10px;
+  padding: 22px 36px 40px;
+  border-top: 1px solid var(--paper-line);
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baza de date hotel rezervari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div>
+    <h1>Hotel Rezervari</h1>
+    <p>Registru de Rezervări</p>
+  </div>
+  <button type="button" id="reset-db" class="btn-secondary">↺ Reinițializare</button>
+</header>
+
+<p id="global-message" class="global-message"></p>
+
+<nav class="tabs" id="tabs">
+  <button class="tab-btn active" data-tab="TIP_CAMERA">Tipuri de cameră</button>
+  <button class="tab-btn" data-tab="CAMERA">Camere</button>
+  <button class="tab-btn" data-tab="CLIENT">Clienți</button>
+  <button class="tab-btn" data-tab="REZERVARE">Rezervări</button>
+  <button class="tab-btn" data-tab="PLATA">Plăți</button>
+</nav>
+
+<main id="app">
+  <p id="status">Se încarcă motorul SQLite...</p>
+</main>
+
+<footer class="app-footer">
+  <p>Dezvoltarea unei aplicații conectate la o bază de date relațională normalizată.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.14.0/sql-wasm.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
